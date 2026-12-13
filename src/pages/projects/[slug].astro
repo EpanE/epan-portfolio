@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/content';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+---
+
+<Base
+  title={`${project.title} | Muhamad Irfan Ahmad Suhkri`}
+  description={project.summary}
+  path={`/projects/${project.slug}/`}
+>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="project-title">
+      <p class="eyebrow">{project.meta}</p>
+      <h1 id="project-title">{project.title}</h1>
+      <p class="lead">{project.summary}</p>
+      <ul class="tags" aria-label="Technologies">{project.tech.map((t) => <li>{t}</li>)}</ul>
+    </section>
+    <section aria-labelledby="built-title">
+      <h2 id="built-title">What I built</h2>
+      <ul>{project.details.map((d) => <li>{d}</li>)}</ul>
+      {project.note && <p class="note">{project.note}</p>}
+      <p><a href="/#projects">&larr; Back to projects</a></p>
+    </section>
+  </div>
+</Base>

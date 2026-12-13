@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/content';
+
+const { title, description, path = '/' } = Astro.props;
+const canonical = new URL(path, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: new URL('/', Astro.site).toString(),
+  sameAs: [profile.linkedin],
+};
+const base = '/';
+const nav = [
+  ['About', `${base}#about`],
+  ['Experience', `${base}#experience`],
+  ['Projects', `${base}#projects`],
+  ['Skills', `${base}#skills`],
+  ['Education', `${base}#education`],
+  ['Contact', `${base}#contact`],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav aria-label="Main" class="nav-desktop">
+          <ul class="nav-links">
+            {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            <li><a class="btn" href="/cv.pdf">Download CV</a></li>
+          </ul>
+        </nav>
+        <details class="nav-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main (mobile)">
+            <ul class="nav-links">
+              {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+              <li><a href="/cv.pdf">Download CV</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {new Date().getFullYear()} {profile.name}. No cookies, no trackers.</p>
+      </div>
+    </footer>
+  </body>
+</html>

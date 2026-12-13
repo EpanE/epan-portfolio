@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+*.log
+# Original CV files contain home city and referees' phone numbers; never commit them.
+cv/
+.DS_Store
